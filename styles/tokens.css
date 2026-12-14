@@ -1,0 +1,29 @@
+/* Design tokens for Terpsi's Celestial Stage & Dark Liquid Glass aesthetic */
+:root {
+  --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Stage dark surfaces */
+  --stage-bg: #0b0f18;
+  --stage-surface: #121826;
+  --stage-elevated: rgba(23, 31, 48, 0.78);
+  --stage-line: rgba(255, 255, 255, 0.1);
+  --stage-line-strong: rgba(242, 205, 130, 0.35);
+  --stage-text: #f5f2eb;
+  --stage-muted: #a6b0c3;
+
+  /* Brand & stage accents */
+  --gold-light: #fff0c9;
+  --gold: #f2cd82;
+  --gold-deep: #c99242;
+  --spark: #7cd2f5;
+  --spark-deep: #4aa6d8;
+
+  /* Motion & layout */
+  --ease-glass: cubic-bezier(0.2, 0.75, 0.24, 1);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --container-max: 1200px;
+}

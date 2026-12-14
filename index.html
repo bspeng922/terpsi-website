@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terpsi · 3D Desktop Companion</title>
+    <meta
+      name="description"
+      content="Terpsi is a 3D desktop companion built with Electron, Three.js, and native OS audio capture. Dances to live music, performs 100+ motions, and chats with custom personas & SOUL.md."
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/layout.css" />
+    <link rel="stylesheet" href="./styles/components.css" />
+    <script defer src="./scripts/catalogData.js"></script>
+    <script defer src="./scripts/i18nData.js"></script>
+    <script defer src="./scripts/stagePreview.js"></script>
+    <script defer src="./scripts/app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand">
+          <img class="brand-icon" src="./assets/icon.svg" alt="Terpsi Logo" />
+          <span class="brand-name">Terpsi</span>
+          <span id="version-pill" class="version-pill">v0.1.2</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#avatars" data-i18n="nav.avatars">Avatars</a>
+          <a href="#interactions" data-i18n="nav.interactions">Desktop</a>
+          <a href="#music" data-i18n="nav.music">Music</a>
+          <a href="#persona" data-i18n="nav.persona">Persona</a>
+          <a href="#download" data-i18n="nav.download">Download</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="zh-CN">简中</button>
+            <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+          </div>
+          <a
+            class="btn btn-glass"
+            href="https://github.com/bspeng922/terpsi"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="nav.github"
+          >GitHub</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow" data-i18n="hero.eyebrow"></div>
+            <h1 class="hero-title">
+              <span data-i18n="hero.titleLine1"></span>
+              <span class="hero-title-accent" data-i18n="hero.titleAccent"></span>
+            </h1>
+            <p class="hero-subtitle" data-i18n="hero.subtitle"></p>
+
+            <div class="hero-cta-row">
+              <a
+                id="hero-download-btn"
+                href="https://github.com/bspeng922/terpsi/releases/download/v0.1.2/Terpsi-Setup-0.1.2-x64.exe"
+                download="Terpsi-Setup-0.1.2-x64.exe"
+                class="btn btn-primary"
+              >Download for Windows (v0.1.2)</a>
+              <a href="#download" class="btn btn-glass" data-i18n="hero.ctaSecondary">All Downloads</a>
+            </div>
+
+            <div id="hero-stats" class="hero-stats"></div>
+          </div>
+
+          <div>
+            <div class="stage-showcase">
+              <div class="stage-screen">
+                <img
+                  id="hero-stage-image"
+                  src="./assets/images/concert-stage.png"
+                  alt="Terpsi 3D Stage"
+                />
+                <canvas id="hero-spectrum-canvas" class="stage-spectrum-canvas"></canvas>
+              </div>
+
+              <div class="stage-toolbar">
+                <div class="pill-tabs">
+                  <button type="button" class="pill-tab is-active" data-stage-mode="concert" data-i18n="hero.stageModes.concert"></button>
+                  <button type="button" class="pill-tab" data-stage-mode="lineup" data-i18n="hero.stageModes.lineup"></button>
+                </div>
+                <button type="button" id="simulate-concert-btn" class="click-stage-btn"></button>
+              </div>
+
+              <p style="margin: 10px 2px 0; font-size: 0.78rem; color: var(--stage-muted);" data-i18n="hero.concertHint"></p>
+            </div>
+            <div id="hero-chips" class="floating-chips"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Avatars -->
+      <section id="avatars" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="eyebrow" data-i18n="avatars.eyebrow"></div>
+            <h2 class="section-title" data-i18n="avatars.title"></h2>
+            <p class="section-subtitle" data-i18n="avatars.subtitle"></p>
+          </div>
+
+          <div class="lineup-banner">
+            <img src="./assets/images/avatars-lineup.png" alt="Terpsi built-in 3D avatars lineup" />
+            <div class="lineup-caption">
+              <span data-i18n="avatars.lineupCaption"></span>
+              <span class="spec-tag">Lacrimosa · Shibahu · Hitori Gotou · Nanally</span>
+            </div>
+          </div>
+
+          <div id="avatar-grid" class="grid-4"></div>
+
+          <div class="custom-import-banner">
+            <div style="max-width: 680px;">
+              <h3 style="margin: 0 0 6px; color: var(--gold-light);" data-i18n="avatars.customCardTitle"></h3>
+              <p style="margin: 0; color: var(--stage-muted); font-size: 0.92rem;" data-i18n="avatars.customCardDesc"></p>
+            </div>
+            <div id="custom-import-tags" class="spec-tags"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Desktop Interactions & 7 Atmospheres -->
+      <section id="interactions" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="eyebrow" data-i18n="interactions.eyebrow"></div>
+            <h2 class="section-title" data-i18n="interactions.title"></h2>
+            <p class="section-subtitle" data-i18n="interactions.subtitle"></p>
+          </div>
+
+          <div id="interaction-cards" class="grid-4"></div>
+
+          <div id="atmosphere-panel" class="atmosphere-panel">
+            <div class="eyebrow" style="margin-bottom: 6px;" data-i18n="interactions.atmosphereTitle"></div>
+            <div id="atmosphere-active-desc" style="font-size: 0.98rem;"></div>
+            <div id="atmosphere-swatches" class="swatch-row"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Music Stage & Motion Library -->
+      <section id="music" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="eyebrow" data-i18n="music.eyebrow"></div>
+            <h2 class="section-title" data-i18n="music.title"></h2>
+            <p class="section-subtitle" data-i18n="music.subtitle"></p>
+          </div>
+
+          <h3 style="margin: 0 0 12px; font-size: 1.08rem;" data-i18n="music.sourcesTitle"></h3>
+          <div id="audio-sources-grid" class="grid-4"></div>
+
+          <div class="grid-2" style="margin-top: 24px; align-items: stretch;">
+            <div class="glass-card" style="padding: 22px; display: flex; flex-direction: column;">
+              <h3 style="margin: 0 0 4px; font-size: 1.08rem;" data-i18n="music.tracksTitle"></h3>
+              <p style="margin: 0 0 14px; font-size: 0.84rem; color: var(--stage-muted);" data-i18n="music.tracksHint"></p>
+              <div id="tracks-grid" class="grid-2"></div>
+              <div id="beat-meter" class="beat-meter" style="margin-top: auto;" aria-hidden="true"></div>
+            </div>
+
+            <div class="glass-card" style="padding: 22px;">
+              <h3 style="margin: 0 0 8px; font-size: 1.08rem;" data-i18n="music.actionCategoriesTitle"></h3>
+              <div id="action-categories" class="action-chips"></div>
+              <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--stage-line);">
+                <h4 style="margin: 0 0 6px; color: var(--gold-light);" data-i18n="music.aiMotionTitle"></h4>
+                <p style="margin: 0; font-size: 0.88rem; color: var(--stage-muted);" data-i18n="music.aiMotionDesc"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Persona, Voice Wake & Privacy -->
+      <section id="persona" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="eyebrow" data-i18n="persona.eyebrow"></div>
+            <h2 class="section-title" data-i18n="persona.title"></h2>
+            <p class="section-subtitle" data-i18n="persona.subtitle"></p>
+          </div>
+
+          <div id="persona-grid" class="grid-3"></div>
+          <div id="security-grid" class="grid-3" style="margin-top: 20px;"></div>
+        </div>
+      </section>
+
+      <!-- Download & Open Source Credits -->
+      <section id="download" class="section" style="padding-top: 40px;">
+        <div class="container">
+          <div class="section-header">
+            <div class="eyebrow" data-i18n="download.eyebrow"></div>
+            <h2 class="section-title" data-i18n="download.title"></h2>
+            <p class="section-subtitle" data-i18n="download.subtitle"></p>
+          </div>
+
+          <div id="download-packages-grid" class="grid-2"></div>
+
+          <div class="grid-2" style="margin-top: 20px;">
+            <div class="glass-card" style="padding: 22px;">
+              <h3 style="margin: 0 0 8px; font-size: 1.05rem;" data-i18n="download.sourceTitle"></h3>
+              <pre class="code-block"><code>git clone https://github.com/bspeng922/terpsi.git
+cd terpsi
+npm ci
+npm run dev          # Vite + Electron desktop app
+npm run package:win  # Windows NSIS (macOS: npm run package:mac)</code></pre>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;">
+                <a
+                  id="all-releases-link"
+                  class="btn btn-glass"
+                  href="https://github.com/bspeng922/terpsi/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="download.allReleasesBtn"
+                >All GitHub Releases</a>
+                <a
+                  class="btn btn-glass"
+                  href="https://github.com/bspeng922/terpsi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="download.repoBtn"
+                >Source Code (GitHub)</a>
+              </div>
+            </div>
+
+            <div class="glass-card" style="padding: 22px;">
+              <h3 style="margin: 0 0 10px; font-size: 1.05rem;" data-i18n="download.creditsTitle"></h3>
+              <ul id="credits-list" style="margin: 0; padding-left: 18px; font-size: 0.86rem; color: var(--stage-muted); line-height: 1.85;"></ul>
+              <p style="margin: 12px 0 0; font-size: 0.82rem; color: var(--stage-muted);" data-i18n="download.creditsNote"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <div style="display: inline-flex; align-items: center; gap: 10px;">
+          <img src="./assets/icon.svg" alt="Terpsi" style="width: 22px; height: 22px; border-radius: 5px;" />
+          <span>Terpsi Desktop Companion</span>
+        </div>
+        <div>
+          <a href="https://github.com/bspeng922/terpsi" target="_blank" rel="noopener noreferrer">github.com/bspeng922/terpsi</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
