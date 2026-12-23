@@ -3,12 +3,111 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Terpsi · 3D Desktop Companion</title>
+    <title>Terpsi — Free 3D Desktop Companion for Music, Motions &amp; AI</title>
     <meta
       name="description"
-      content="Terpsi is a 3D desktop companion built with Electron, Three.js, and native OS audio capture. Dances to live music, performs 100+ motions, and chats with custom personas & SOUL.md."
+      content="Terpsi is a free 3D desktop companion for Windows and macOS built with Electron, Three.js, and native OS audio capture. Dances live to music, performs 100+ skeletal motions, imports VRM/GLB/glTF avatars, and chats with custom personas &amp; offline wake words."
     />
+    <meta
+      name="keywords"
+      content="Terpsi, 3D desktop companion, desktop pet, VRM desktop pet, GLB avatar, AI desktop companion, music reactive 3D avatar, Electron Three.js, Windows desktop pet, macOS desktop companion, WASAPI audio visualizer, SOUL.md"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1" />
+    <meta name="author" content="Terpsi" />
+    <meta name="theme-color" content="#0b0f18" />
+
+    <link rel="canonical" href="https://terpsi.xyz/" />
+    <link rel="alternate" hreflang="en" href="https://terpsi.xyz/" />
+    <link rel="alternate" hreflang="x-default" href="https://terpsi.xyz/" />
+    <link rel="manifest" href="./site.webmanifest" />
+
+    <!-- Favicons & touch icon -->
     <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="./assets/icon-48.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/icon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="./assets/icon-192.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Terpsi" />
+    <meta property="og:url" content="https://terpsi.xyz/" />
+    <meta property="og:title" content="Terpsi — 3D Desktop Companion for Music, Motions &amp; AI" />
+    <meta
+      property="og:description"
+      content="Free 3D desktop companion that dances live to system audio, performs 100+ skeletal motions, imports VRM/GLB avatars, and chats with custom personas &amp; offline voice wake."
+    />
+    <meta property="og:image" content="https://terpsi.xyz/assets/images/og-cover.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Terpsi 3D desktop companion featuring Lacrimosa, Shibahu, Hitori Gotou, and Nanally" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Terpsi — 3D Desktop Companion for Music, Motions &amp; AI" />
+    <meta
+      name="twitter:description"
+      content="Dances live to system audio, performs 100+ skeletal motions, imports VRM/GLB avatars, and chats with custom personas &amp; offline voice wake."
+    />
+    <meta name="twitter:image" content="https://terpsi.xyz/assets/images/og-cover.png" />
+    <meta name="twitter:image:alt" content="Terpsi 3D desktop companion lineup for Windows and macOS" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script id="structured-data" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Terpsi",
+            "url": "https://terpsi.xyz/",
+            "inLanguage": ["en", "zh-CN", "ja"],
+            "description": "Official homepage for Terpsi, a free 3D desktop companion for Windows and macOS."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Terpsi",
+            "url": "https://terpsi.xyz/",
+            "applicationCategory": "DesktopEnhancementApplication",
+            "operatingSystem": "Windows 10/11 (x64), macOS 14.2+ (Apple Silicon)",
+            "softwareVersion": "0.1.2",
+            "downloadUrl": "https://github.com/bspeng922/terpsi/releases/download/v0.1.2/Terpsi-Setup-0.1.2-x64.exe",
+            "description": "3D desktop companion built with Electron, Three.js, and native OS audio capture. Dances live to music, performs 100+ skeletal motions, imports VRM/GLB/glTF avatars, and chats with custom personas & offline voice wake.",
+            "image": "https://terpsi.xyz/assets/images/og-cover.png",
+            "screenshot": "https://terpsi.xyz/assets/images/avatars-lineup.png",
+            "sameAs": ["https://github.com/bspeng922/terpsi"],
+            "featureList": [
+              "4 built-in full-rig 3D avatars and custom VRM/GLB/glTF import up to 256 MB",
+              "Real-time system audio beat sync via Windows WASAPI and macOS Core Audio Tap",
+              "100+ interactive and native full-skeleton motions with AI choreography",
+              "7 stage lighting and particle themes with dual window layering",
+              "Customizable personas, SOUL.md prompt, offline Sherpa-ONNX wake word, and MCP extensions"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "VideoObject",
+            "name": "Terpsi Live Stage 3D Concert Preview",
+            "description": "Lacrimosa dances and spins as the spectrum ring pulses and spotlights sweep across the stage.",
+            "thumbnailUrl": ["https://terpsi.xyz/assets/images/concert-stage.webp"],
+            "contentUrl": "https://terpsi.xyz/assets/videos/concert-stage.mp4",
+            "uploadDate": "2026-12-23T08:40:48Z",
+            "width": 768,
+            "height": 480
+          }
+        ]
+      }
+    </script>
+
+    <link rel="preload" as="image" href="./assets/images/concert-stage.webp" type="image/webp" />
     <link rel="stylesheet" href="./styles/tokens.css" />
     <link rel="stylesheet" href="./styles/layout.css" />
     <link rel="stylesheet" href="./styles/components.css" />
@@ -21,7 +120,7 @@
     <header class="site-header">
       <div class="container header-inner">
         <a href="#top" class="brand">
-          <img class="brand-icon" src="./assets/icon.svg" alt="Terpsi Logo" />
+          <img class="brand-icon" src="./assets/icon.svg" alt="Terpsi Logo" width="34" height="34" />
           <span class="brand-name">Terpsi</span>
           <span id="version-pill" class="version-pill">v0.1.2</span>
         </a>
@@ -56,12 +155,12 @@
       <section class="hero">
         <div class="container hero-grid">
           <div>
-            <div class="eyebrow" data-i18n="hero.eyebrow"></div>
+            <div class="eyebrow" data-i18n="hero.eyebrow">Electron · Three.js · Native OS Audio · v0.1.2</div>
             <h1 class="hero-title">
-              <span data-i18n="hero.titleLine1"></span>
-              <span class="hero-title-accent" data-i18n="hero.titleAccent"></span>
+              <span data-i18n="hero.titleLine1">3D Desktop Companion That</span>
+              <span class="hero-title-accent" data-i18n="hero.titleAccent">Dances, Talks &amp; Evolves</span>
             </h1>
-            <p class="hero-subtitle" data-i18n="hero.subtitle"></p>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">Dances live to system audio, performs 100+ skeletal motions, chats with custom personas and offline voice wake, and extends via MCP &amp; reminders.</p>
 
             <div class="hero-cta-row">
               <a
@@ -73,7 +172,24 @@
               <a href="#download" class="btn btn-glass" data-i18n="hero.ctaSecondary">All Downloads</a>
             </div>
 
-            <div id="hero-stats" class="hero-stats"></div>
+            <div id="hero-stats" class="hero-stats">
+              <div class="stat-card">
+                <div class="stat-value">4 + ∞</div>
+                <div class="stat-label">Built-in &amp; Custom Models</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">100+</div>
+                <div class="stat-label">Motions &amp; Signature Clips</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">7</div>
+                <div class="stat-label">Stage Lighting Moods</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">3 Lang</div>
+                <div class="stat-label">EN / 简中 / 日本語</div>
+              </div>
+            </div>
           </div>
 
           <div>
@@ -82,16 +198,22 @@
                 <video
                   src="./assets/videos/concert-stage.mp4"
                   poster="./assets/images/concert-stage.webp"
-                  width="768" height="480"
+                  width="768"
+                  height="480"
                   aria-labelledby="concert-tab"
                   aria-describedby="concert-description"
-                  muted loop playsinline controls preload="none"
+                  muted
+                  loop
+                  playsinline
+                  controls
+                  preload="none"
                 ></video>
-                <span hidden id="concert-description" data-i18n="hero.stageDescription"></span>
+                <span hidden id="concert-description" data-i18n="hero.stageDescription">Lacrimosa dances and spins as the spectrum ring pulses and spotlights sweep across the stage.</span>
                 <img
                   hidden
                   src="./assets/images/avatars-lineup.png"
-                  width="1424" height="695"
+                  width="1424"
+                  height="695"
                   alt="Lacrimosa, Shibahu, Hitori Gotou and Nanally"
                 />
                 <canvas hidden class="stage-spectrum-canvas" aria-hidden="true"></canvas>
@@ -99,15 +221,19 @@
 
               <div class="stage-toolbar">
                 <div class="pill-tabs">
-                  <button type="button" id="concert-tab" class="pill-tab is-active" data-stage-mode="concert" data-i18n="hero.stageModes.concert"></button>
-                  <button type="button" class="pill-tab" data-stage-mode="lineup" data-i18n="hero.stageModes.lineup"></button>
+                  <button type="button" id="concert-tab" class="pill-tab is-active" data-stage-mode="concert" aria-pressed="true" data-i18n="hero.stageModes.concert">Live Stage</button>
+                  <button type="button" class="pill-tab" data-stage-mode="lineup" aria-pressed="false" data-i18n="hero.stageModes.lineup">4-Avatar Lineup</button>
                 </div>
-                <button type="button" id="simulate-concert-btn" class="click-stage-btn"></button>
+                <button type="button" id="simulate-concert-btn" class="click-stage-btn">Try 10× Click Stage</button>
               </div>
 
-              <p style="margin: 10px 2px 0; font-size: 0.78rem; color: var(--stage-muted);" data-i18n="hero.concertHint"></p>
+              <p style="margin: 10px 2px 0; font-size: 0.78rem; color: var(--stage-muted);" data-i18n="hero.concertHint">Click companion 10× within 340ms on desktop to launch the fullscreen 3D stage.</p>
             </div>
-            <div id="hero-chips" class="floating-chips"></div>
+            <div id="hero-chips" class="floating-chips">
+              <span class="chip">Pat / Poke / High-Five</span>
+              <span class="chip">Alt + Scroll Zoom 65%–200%</span>
+              <span class="chip">Alt+Shift+Space Chat</span>
+            </div>
           </div>
         </div>
       </section>
@@ -116,27 +242,132 @@
       <section id="avatars" class="section">
         <div class="container">
           <div class="section-header">
-            <div class="eyebrow" data-i18n="avatars.eyebrow"></div>
-            <h2 class="section-title" data-i18n="avatars.title"></h2>
-            <p class="section-subtitle" data-i18n="avatars.subtitle"></p>
+            <div class="eyebrow" data-i18n="avatars.eyebrow">3D AVATARS &amp; CUSTOM IMPORT</div>
+            <h2 class="section-title" data-i18n="avatars.title">4 Full-Rig Built-in Avatars — Or Drag In Your Own</h2>
+            <p class="section-subtitle" data-i18n="avatars.subtitle">Full skeletal animation, 30-finger articulation, spring physics, and foot IK. Supports self-contained .vrm, .glb, and .gltf imports up to 256 MB.</p>
           </div>
 
           <div class="lineup-banner">
-            <img src="./assets/images/avatars-lineup.png" alt="Terpsi built-in 3D avatars lineup" />
+            <img src="./assets/images/avatars-lineup.png" alt="Terpsi built-in 3D avatars lineup featuring Lacrimosa, Shibahu, Hitori Gotou, and Nanally" width="1424" height="695" loading="lazy" />
             <div class="lineup-caption">
-              <span data-i18n="avatars.lineupCaption"></span>
+              <span data-i18n="avatars.lineupCaption">Built-in 4-avatar full-rig lineup</span>
               <span class="spec-tag">Lacrimosa · Shibahu · Hitori Gotou · Nanally</span>
             </div>
           </div>
 
-          <div id="avatar-grid" class="grid-4"></div>
+          <div id="avatar-grid" class="grid-4">
+            <article class="avatar-card" style="--avatar-accent: #805b93">
+              <div class="avatar-portrait">
+                <img src="./assets/images/avatar-lacrimosa.png" alt="Lacrimosa 3D avatar" width="305" height="540" loading="lazy" />
+              </div>
+              <div class="avatar-body">
+                <div class="avatar-role">Graceful Stage Muse</div>
+                <h3 class="avatar-name">Lacrimosa</h3>
+                <p class="avatar-bio">Monochrome twin tails and crimson stage jacket with expressive facial blendshapes.</p>
+                <div class="spec-tags">
+                  <span class="spec-tag">30-Finger Rig</span>
+                  <span class="spec-tag">Blendshapes</span>
+                  <span class="spec-tag">Spring Physics</span>
+                  <span class="spec-tag">Foot IK</span>
+                </div>
+                <div class="clip-box">
+                  <strong>Stage Showcase</strong>
+                  <span>13.2s seamless looping idle performance (native .tmot · 109 BPM).</span>
+                </div>
+                <div class="avatar-credit">
+                  <span>Model by: <a href="https://sketchfab.com/JunHungry" target="_blank" rel="noopener noreferrer">Jun Hungry</a></span>
+                  <a href="https://sketchfab.com/3d-models/lacrimosa-animated-neverness-to-everness-b7efadb938ee4d1687b3aae214aeafc6" target="_blank" rel="noopener noreferrer">CC BY 4.0 ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="avatar-card" style="--avatar-accent: #419788">
+              <div class="avatar-portrait">
+                <img src="./assets/images/avatar-shibahu.png" alt="Shibahu 3D avatar" width="290" height="540" loading="lazy" />
+              </div>
+              <div class="avatar-body">
+                <div class="avatar-role">Upbeat Groove Dancer</div>
+                <h3 class="avatar-name">Shibahu</h3>
+                <p class="avatar-bio">Energetic street style tuned for crisp rhythm grooves and turns.</p>
+                <div class="spec-tags">
+                  <span class="spec-tag">30-Finger Rig</span>
+                  <span class="spec-tag">Spring Physics</span>
+                  <span class="spec-tag">Foot IK</span>
+                  <span class="spec-tag">1:1 .tmot</span>
+                </div>
+                <div class="clip-box">
+                  <strong>Groove Solo</strong>
+                  <span>10.6s upbeat rhythm dance and turn (native .tmot · 135 BPM).</span>
+                </div>
+                <div class="avatar-credit">
+                  <span>Model by: <a href="https://sketchfab.com/Kensyouen" target="_blank" rel="noopener noreferrer">腱鞘炎の人</a></span>
+                  <a href="https://sketchfab.com/3d-models/shibahu-2e9dffd948f747668609a5a477daad86" target="_blank" rel="noopener noreferrer">CC BY 4.0 ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="avatar-card" style="--avatar-accent: #bf6c91">
+              <div class="avatar-portrait">
+                <img src="./assets/images/avatar-hitori.png" alt="Hitori Gotou 3D avatar" width="290" height="540" loading="lazy" />
+              </div>
+              <div class="avatar-body">
+                <div class="avatar-role">Shy Guitarist Companion</div>
+                <h3 class="avatar-name">Hitori Gotou</h3>
+                <p class="avatar-bio">Pink tracksuit with shy &amp; surprised blendshapes—great for air guitar and fidgets.</p>
+                <div class="spec-tags">
+                  <span class="spec-tag">30-Finger Rig</span>
+                  <span class="spec-tag">Blendshapes</span>
+                  <span class="spec-tag">Spring Physics</span>
+                  <span class="spec-tag">Foot IK</span>
+                </div>
+                <div class="clip-box">
+                  <strong>100+ Motions Ready</strong>
+                  <span>Performs all 96 procedural interactive actions and custom routines.</span>
+                </div>
+                <div class="avatar-credit">
+                  <span>Model by: <a href="https://sketchfab.com/ramram_3d" target="_blank" rel="noopener noreferrer">Ramram3d</a></span>
+                  <a href="https://sketchfab.com/3d-models/hitori-gotou-bocchi-the-rock-c5d77b9e7777479b8a85ab12a1456bf9" target="_blank" rel="noopener noreferrer">CC BY 4.0 ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="avatar-card" style="--avatar-accent: #dc546a">
+              <div class="avatar-portrait">
+                <img src="./assets/images/avatar-nanally.png" alt="Nanally 3D avatar" width="310" height="540" loading="lazy" />
+              </div>
+              <div class="avatar-body">
+                <div class="avatar-role">Stylish Skill Combo</div>
+                <h3 class="avatar-name">Nanally</h3>
+                <p class="avatar-bio">Cat-ear hoodie and glasses with two exclusive high-energy showcase combos.</p>
+                <div class="spec-tags">
+                  <span class="spec-tag">30-Finger Rig</span>
+                  <span class="spec-tag">Blendshapes</span>
+                  <span class="spec-tag">Spring Physics</span>
+                  <span class="spec-tag">2x .tmot</span>
+                </div>
+                <div class="clip-box">
+                  <strong>Skill Combo &amp; Spin Strike</strong>
+                  <span>7.7s combat combo + 3.6s 360° aerial spin (native .tmot · 125/135 BPM).</span>
+                </div>
+                <div class="avatar-credit">
+                  <span>Model by: <a href="https://sketchfab.com/emerladbrader" target="_blank" rel="noopener noreferrer">Jun Hungry</a></span>
+                  <a href="https://sketchfab.com/3d-models/nanally-coluccisre-neverness-to-everness-c294214794904fd8866880c15886cf67" target="_blank" rel="noopener noreferrer">CC BY 4.0 ↗</a>
+                </div>
+              </div>
+            </article>
+          </div>
 
           <div class="custom-import-banner">
             <div style="max-width: 680px;">
-              <h3 style="margin: 0 0 6px; color: var(--gold-light);" data-i18n="avatars.customCardTitle"></h3>
-              <p style="margin: 0; color: var(--stage-muted); font-size: 0.92rem;" data-i18n="avatars.customCardDesc"></p>
+              <h3 style="margin: 0 0 6px; color: var(--gold-light);" data-i18n="avatars.customCardTitle">Custom Import · VRM / GLB / glTF</h3>
+              <p style="margin: 0; color: var(--stage-muted); font-size: 0.92rem;" data-i18n="avatars.customCardDesc">Drag &amp; drop onto the window with auto skeleton matching, 90° facing calibration, and native playback of embedded GLB tracks.</p>
             </div>
-            <div id="custom-import-tags" class="spec-tags"></div>
+            <div id="custom-import-tags" class="spec-tags">
+              <span class="spec-tag">Up to 256 MB</span>
+              <span class="spec-tag">Auto Rig Match</span>
+              <span class="spec-tag">90° Rotate</span>
+              <span class="spec-tag">Embedded GLB Clips</span>
+            </div>
           </div>
         </div>
       </section>
@@ -145,17 +376,42 @@
       <section id="interactions" class="section">
         <div class="container">
           <div class="section-header">
-            <div class="eyebrow" data-i18n="interactions.eyebrow"></div>
-            <h2 class="section-title" data-i18n="interactions.title"></h2>
-            <p class="section-subtitle" data-i18n="interactions.subtitle"></p>
+            <div class="eyebrow" data-i18n="interactions.eyebrow">DESKTOP INTERACTION</div>
+            <h2 class="section-title" data-i18n="interactions.title">Stays Out of Your Way — Ready When You Look</h2>
+            <p class="section-subtitle" data-i18n="interactions.subtitle">Zone-aware touch reactions, flexible window layering, and 7 ambient lighting themes.</p>
           </div>
 
-          <div id="interaction-cards" class="grid-4"></div>
+          <div id="interaction-cards" class="grid-4">
+            <div class="glass-card" style="padding: 20px;">
+              <h3 style="margin: 0 0 8px; font-size: 1.05rem; color: var(--gold-light);">Limb-Aware Touch</h3>
+              <p style="margin: 0; font-size: 0.9rem; color: var(--stage-muted);">Head pats, torso pokes, hand waves/high-fives, and tiptoe spins.</p>
+            </div>
+            <div class="glass-card" style="padding: 20px;">
+              <h3 style="margin: 0 0 8px; font-size: 1.05rem; color: var(--gold-light);">Dual Window Layers</h3>
+              <p style="margin: 0; font-size: 0.9rem; color: var(--stage-muted);">Float Always on Top or sit cleanly on the Desktop Layer behind work/media.</p>
+            </div>
+            <div class="glass-card" style="padding: 20px;">
+              <h3 style="margin: 0 0 8px; font-size: 1.05rem; color: var(--gold-light);">Roaming &amp; Shortcuts</h3>
+              <p style="margin: 0; font-size: 0.9rem; color: var(--stage-muted);">Idle workspace roaming, Alt+Scroll zoom (65%–200%), Alt+Shift+Space chat.</p>
+            </div>
+            <div class="glass-card" style="padding: 20px;">
+              <h3 style="margin: 0 0 8px; font-size: 1.05rem; color: var(--gold-light);">Paginated Chat &amp; Stage</h3>
+              <p style="margin: 0; font-size: 0.9rem; color: var(--stage-muted);">Smooth paginated bubbles with copy; 10× rapid clicks launch Live Stage.</p>
+            </div>
+          </div>
 
           <div id="atmosphere-panel" class="atmosphere-panel">
-            <div class="eyebrow" style="margin-bottom: 6px;" data-i18n="interactions.atmosphereTitle"></div>
-            <div id="atmosphere-active-desc" style="font-size: 0.98rem;"></div>
-            <div id="atmosphere-swatches" class="swatch-row"></div>
+            <div class="eyebrow" style="margin-bottom: 6px;" data-i18n="interactions.atmosphereTitle">Preview · 7 Stage Lighting &amp; Particle Themes</div>
+            <div id="atmosphere-active-desc" style="font-size: 0.98rem;"><strong style="color: #e2b46a;">Warm Studio</strong> · Soft golden key light &amp; cool rim</div>
+            <div id="atmosphere-swatches" class="swatch-row">
+              <button type="button" class="swatch-btn is-active" data-backdrop="studio-dusk"><span class="swatch-dot" style="background: #181e2c;"></span><span>Warm Studio</span></button>
+              <button type="button" class="swatch-btn" data-backdrop="ivory-desk"><span class="swatch-dot" style="background: #e7e2d9;"></span><span>Ivory Desk</span></button>
+              <button type="button" class="swatch-btn" data-backdrop="midnight-stage"><span class="swatch-dot" style="background: #0e1624;"></span><span>Midnight Stage</span></button>
+              <button type="button" class="swatch-btn" data-backdrop="butterfly-garden"><span class="swatch-dot" style="background: #4c9e91;"></span><span>Butterfly Garden</span></button>
+              <button type="button" class="swatch-btn" data-backdrop="cherry-blossom"><span class="swatch-dot" style="background: #d77d9d;"></span><span>Cherry Blossom</span></button>
+              <button type="button" class="swatch-btn" data-backdrop="starlight"><span class="swatch-dot" style="background: #7460ac;"></span><span>Starlight Night</span></button>
+              <button type="button" class="swatch-btn" data-backdrop="snowfall"><span class="swatch-dot" style="background: #81add0;"></span><span>Pine Snowfall</span></button>
+            </div>
           </div>
         </div>
       </section>
@@ -164,28 +420,71 @@
       <section id="music" class="section">
         <div class="container">
           <div class="section-header">
-            <div class="eyebrow" data-i18n="music.eyebrow"></div>
-            <h2 class="section-title" data-i18n="music.title"></h2>
-            <p class="section-subtitle" data-i18n="music.subtitle"></p>
+            <div class="eyebrow" data-i18n="music.eyebrow">MUSIC &amp; MOTION ENGINE</div>
+            <h2 class="section-title" data-i18n="music.title">Live Beat Sync + 100+ Motions &amp; AI Choreography</h2>
+            <p class="section-subtitle" data-i18n="music.subtitle">Analyzes Bass / Mid / High frequencies in real time so your companion dances on beat.</p>
           </div>
 
-          <h3 style="margin: 0 0 12px; font-size: 1.08rem;" data-i18n="music.sourcesTitle"></h3>
-          <div id="audio-sources-grid" class="grid-4"></div>
+          <h3 style="margin: 0 0 12px; font-size: 1.08rem;" data-i18n="music.sourcesTitle">4 Audio Input Sources</h3>
+          <div id="audio-sources-grid" class="grid-4">
+            <div class="glass-card" style="padding: 16px;">
+              <strong style="display: block; color: var(--gold-light); margin-bottom: 4px;">System Audio</strong>
+              <span style="font-size: 0.85rem; color: var(--stage-muted);">Windows WASAPI &amp; macOS Core Audio Tap</span>
+            </div>
+            <div class="glass-card" style="padding: 16px;">
+              <strong style="display: block; color: var(--gold-light); margin-bottom: 4px;">Built-in Tracks</strong>
+              <span style="font-size: 0.85rem; color: var(--stage-muted);">4 Web Audio synth tracks ready to dance</span>
+            </div>
+            <div class="glass-card" style="padding: 16px;">
+              <strong style="display: block; color: var(--gold-light); margin-bottom: 4px;">Local Audio</strong>
+              <span style="font-size: 0.85rem; color: var(--stage-muted);">MP3 / WAV / OGG live FFT spectrum</span>
+            </div>
+            <div class="glass-card" style="padding: 16px;">
+              <strong style="display: block; color: var(--gold-light); margin-bottom: 4px;">Microphone</strong>
+              <span style="font-size: 0.85rem; color: var(--stage-muted);">Ambient room music beat sync</span>
+            </div>
+          </div>
 
           <div class="grid-2" style="margin-top: 24px; align-items: stretch;">
             <div class="glass-card" style="padding: 22px; display: flex; flex-direction: column;">
-              <h3 style="margin: 0 0 4px; font-size: 1.08rem;" data-i18n="music.tracksTitle"></h3>
-              <p style="margin: 0 0 14px; font-size: 0.84rem; color: var(--stage-muted);" data-i18n="music.tracksHint"></p>
-              <div id="tracks-grid" class="grid-2"></div>
+              <h3 style="margin: 0 0 4px; font-size: 1.08rem;" data-i18n="music.tracksTitle">Built-in Tracks · Click to Preview BPM</h3>
+              <p style="margin: 0 0 14px; font-size: 0.84rem; color: var(--stage-muted);" data-i18n="music.tracksHint">Meter below pulses at the selected track BPM</p>
+              <div id="tracks-grid" class="grid-2">
+                <button type="button" class="track-card is-active" data-track="midnight-lyre">
+                  <div class="track-head"><strong style="color: var(--stage-text);">Midnight Lyre</strong><span class="track-bpm">118 BPM</span></div>
+                  <div style="font-size: 0.82rem; color: var(--stage-muted); margin-top: 4px;">City Pop / Nu-Disco</div>
+                </button>
+                <button type="button" class="track-card" data-track="starlight-chorus">
+                  <div class="track-head"><strong style="color: var(--stage-text);">Starlight Chorus</strong><span class="track-bpm">132 BPM</span></div>
+                  <div style="font-size: 0.82rem; color: var(--stage-muted); margin-top: 4px;">Idol Synth-Pop</div>
+                </button>
+                <button type="button" class="track-card" data-track="velvet-dusk">
+                  <div class="track-head"><strong style="color: var(--stage-text);">Velvet Dusk</strong><span class="track-bpm">88 BPM</span></div>
+                  <div style="font-size: 0.82rem; color: var(--stage-muted); margin-top: 4px;">Warm Lo-Fi Groove</div>
+                </button>
+                <button type="button" class="track-card" data-track="hyper-muse">
+                  <div class="track-head"><strong style="color: var(--stage-text);">Hyper Muse</strong><span class="track-bpm">128 BPM</span></div>
+                  <div style="font-size: 0.82rem; color: var(--stage-muted); margin-top: 4px;">Electro House</div>
+                </button>
+              </div>
               <div id="beat-meter" class="beat-meter" style="margin-top: auto;" aria-hidden="true"></div>
             </div>
 
             <div class="glass-card" style="padding: 22px;">
-              <h3 style="margin: 0 0 8px; font-size: 1.08rem;" data-i18n="music.actionCategoriesTitle"></h3>
-              <div id="action-categories" class="action-chips"></div>
+              <h3 style="margin: 0 0 8px; font-size: 1.08rem;" data-i18n="music.actionCategoriesTitle">Unified Action Library · 100 Motions</h3>
+              <div id="action-categories" class="action-chips">
+                <span class="action-chip">Greeting · <strong>10</strong></span>
+                <span class="action-chip">Emotion · <strong>13</strong></span>
+                <span class="action-chip">Cute · <strong>15</strong></span>
+                <span class="action-chip">Dance · <strong>21</strong></span>
+                <span class="action-chip">Daily · <strong>14</strong></span>
+                <span class="action-chip">Sport · <strong>11</strong></span>
+                <span class="action-chip">Special · <strong>12</strong></span>
+                <span class="action-chip">Signature · <strong>4</strong></span>
+              </div>
               <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--stage-line);">
-                <h4 style="margin: 0 0 6px; color: var(--gold-light);" data-i18n="music.aiMotionTitle"></h4>
-                <p style="margin: 0; font-size: 0.88rem; color: var(--stage-muted);" data-i18n="music.aiMotionDesc"></p>
+                <h4 style="margin: 0 0 6px; color: var(--gold-light);" data-i18n="music.aiMotionTitle">Mocap Import &amp; AI Motion Studio</h4>
+                <p style="margin: 0; font-size: 0.88rem; color: var(--stage-muted);" data-i18n="music.aiMotionDesc">Import VRMA / GLB / BVH / VMD clips (up to 192 MiB / 180s) for beat choreography, or generate 3D motions &amp; routines from natural language.</p>
               </div>
             </div>
           </div>
@@ -196,13 +495,64 @@
       <section id="persona" class="section">
         <div class="container">
           <div class="section-header">
-            <div class="eyebrow" data-i18n="persona.eyebrow"></div>
-            <h2 class="section-title" data-i18n="persona.title"></h2>
-            <p class="section-subtitle" data-i18n="persona.subtitle"></p>
+            <div class="eyebrow" data-i18n="persona.eyebrow">PERSONA, EXTENSIONS &amp; PRIVACY</div>
+            <h2 class="section-title" data-i18n="persona.title">Custom Personas, Offline Wake Word &amp; Keychain Security</h2>
+            <p class="section-subtitle" data-i18n="persona.subtitle">5 presets (1,000+ lines each) + SOUL.md, local Sherpa-ONNX wake word, Agent Skills / MCP, and OS keychain encryption.</p>
           </div>
 
-          <div id="persona-grid" class="grid-3"></div>
-          <div id="security-grid" class="grid-3" style="margin-top: 20px;"></div>
+          <div id="persona-grid" class="grid-3">
+            <div class="persona-card">
+              <div class="persona-icon" style="background: #d9a44f24; color: #d9a44f; border: 1px solid #d9a44f55;">✦</div>
+              <h3 style="margin: 0 0 4px; font-size: 1.05rem;">Muse Dancer</h3>
+              <div style="font-size: 0.78rem; color: #d9a44f; margin-bottom: 8px;">Warm &amp; rhythmic</div>
+              <p style="margin: 0; font-size: 0.86rem; color: var(--stage-muted);">Music-loving partner who cheers you on.</p>
+            </div>
+            <div class="persona-card">
+              <div class="persona-icon" style="background: #59b4e324; color: #59b4e3; border: 1px solid #59b4e355;">◈</div>
+              <h3 style="margin: 0 0 4px; font-size: 1.05rem;">Focus Butler</h3>
+              <div style="font-size: 0.78rem; color: #59b4e3; margin-bottom: 8px;">Calm &amp; structured</div>
+              <p style="margin: 0; font-size: 0.86rem; color: var(--stage-muted);">Concise helper for reminders and focus.</p>
+            </div>
+            <div class="persona-card">
+              <div class="persona-icon" style="background: #dc546a24; color: #dc546a; border: 1px solid #dc546a55;">⚡</div>
+              <h3 style="margin: 0 0 4px; font-size: 1.05rem;">Tsundere Coach</h3>
+              <div style="font-size: 0.78rem; color: #dc546a; margin-bottom: 8px;">Sharp tongue, soft heart</div>
+              <p style="margin: 0; font-size: 0.86rem; color: var(--stage-muted);">Playful teaser who watches your rest.</p>
+            </div>
+            <div class="persona-card">
+              <div class="persona-icon" style="background: #f2cd8224; color: #f2cd82; border: 1px solid #f2cd8255;">★</div>
+              <h3 style="margin: 0 0 4px; font-size: 1.05rem;">Genki Idol</h3>
+              <div style="font-size: 0.78rem; color: #f2cd82; margin-bottom: 8px;">Bright &amp; upbeat</div>
+              <p style="margin: 0; font-size: 0.86rem; color: var(--stage-muted);">High-energy encouragement and stage spirit.</p>
+            </div>
+            <div class="persona-card">
+              <div class="persona-icon" style="background: #41978824; color: #419788; border: 1px solid #41978855;">☾</div>
+              <h3 style="margin: 0 0 4px; font-size: 1.05rem;">Cozy Cat</h3>
+              <div style="font-size: 0.78rem; color: #419788; margin-bottom: 8px;">Laid-back &amp; gentle</div>
+              <p style="margin: 0; font-size: 0.86rem; color: var(--stage-muted);">Low-pressure late-night desk company.</p>
+            </div>
+            <div class="persona-card">
+              <div class="persona-icon" style="background: #805b9324; color: #805b93; border: 1px solid #805b9355;">✎</div>
+              <h3 style="margin: 0 0 4px; font-size: 1.05rem;">Custom SOUL.md</h3>
+              <div style="font-size: 0.78rem; color: #805b93; margin-bottom: 8px;">Markdown prompt</div>
+              <p style="margin: 0; font-size: 0.86rem; color: var(--stage-muted);">Define traits and tone injected live into chat.</p>
+            </div>
+          </div>
+
+          <div id="security-grid" class="grid-3" style="margin-top: 20px;">
+            <div class="glass-card" style="padding: 20px;">
+              <h3 style="margin: 0 0 8px; font-size: 1.02rem; color: var(--gold-light);">Offline Wake Word &amp; Voice</h3>
+              <p style="margin: 0; font-size: 0.88rem; color: var(--stage-muted);">Local Sherpa-ONNX wake detection (EN / ZH / Pinyin) + interruptible WebRTC live calls.</p>
+            </div>
+            <div class="glass-card" style="padding: 20px;">
+              <h3 style="margin: 0 0 8px; font-size: 1.02rem; color: var(--gold-light);">OS Keychain &amp; Safety</h3>
+              <p style="margin: 0; font-size: 0.88rem; color: var(--stage-muted);">Encrypted API keys; reminders, file writes &amp; MCP tools ask confirmation first.</p>
+            </div>
+            <div class="glass-card" style="padding: 20px;">
+              <h3 style="margin: 0 0 8px; font-size: 1.02rem; color: var(--gold-light);">Local Memory &amp; Skills</h3>
+              <p style="margin: 0; font-size: 0.88rem; color: var(--stage-muted);">SQLite long-term diary, anniversary greetings, SKILL.md workflows &amp; external MCP.</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -210,16 +560,46 @@
       <section id="download" class="section" style="padding-top: 40px;">
         <div class="container">
           <div class="section-header">
-            <div class="eyebrow" data-i18n="download.eyebrow"></div>
-            <h2 class="section-title" data-i18n="download.title"></h2>
-            <p class="section-subtitle" data-i18n="download.subtitle"></p>
+            <div class="eyebrow" data-i18n="download.eyebrow">DIRECT DOWNLOAD &amp; SOURCE</div>
+            <h2 class="section-title" data-i18n="download.title">Download Latest Terpsi Installer</h2>
+            <p class="section-subtitle" data-i18n="download.subtitle">One-click installer download for the latest GitHub Release, or build from source.</p>
           </div>
 
-          <div id="download-packages-grid" class="grid-2"></div>
+          <div id="download-packages-grid" class="grid-2">
+            <div class="download-card is-recommended">
+              <div class="download-meta">
+                <h3 style="margin: 0; color: var(--gold-light);">Windows (x64)</h3>
+                <span class="version-pill">Recommended</span>
+              </div>
+              <div class="spec-tags">
+                <span class="spec-tag">Terpsi-Setup-0.1.2-x64.exe</span>
+                <span class="spec-tag">v0.1.2</span>
+                <span class="spec-tag">165 MB</span>
+              </div>
+              <p style="margin: 0; font-size: 0.88rem; color: var(--stage-muted);">NSIS installer · Native WASAPI system audio · Tray &amp; auto-launch</p>
+              <div style="margin-top: auto; padding-top: 8px;">
+                <a class="btn btn-primary" style="width: 100%;" href="https://github.com/bspeng922/terpsi/releases/download/v0.1.2/Terpsi-Setup-0.1.2-x64.exe" download="Terpsi-Setup-0.1.2-x64.exe">Download Installer (.exe)</a>
+              </div>
+            </div>
+            <div class="download-card">
+              <div class="download-meta">
+                <h3 style="margin: 0; color: var(--spark);">macOS (Apple Silicon)</h3>
+              </div>
+              <div class="spec-tags">
+                <span class="spec-tag">Terpsi-0.1.2-mac-arm64.dmg</span>
+                <span class="spec-tag">v0.1.2</span>
+                <span class="spec-tag">Apple Silicon</span>
+              </div>
+              <p style="margin: 0; font-size: 0.88rem; color: var(--stage-muted);">macOS 14.2+ · Native Core Audio Tap · Menu bar controls</p>
+              <div style="margin-top: auto; padding-top: 8px;">
+                <a class="btn btn-glass" style="width: 100%;" href="https://github.com/bspeng922/terpsi/releases/download/v0.1.2/Terpsi-0.1.2-mac-arm64.dmg" download="Terpsi-0.1.2-mac-arm64.dmg">Download Disk Image (.dmg)</a>
+              </div>
+            </div>
+          </div>
 
           <div class="grid-2" style="margin-top: 20px;">
             <div class="glass-card" style="padding: 22px;">
-              <h3 style="margin: 0 0 8px; font-size: 1.05rem;" data-i18n="download.sourceTitle"></h3>
+              <h3 style="margin: 0 0 8px; font-size: 1.05rem;" data-i18n="download.sourceTitle">Build from Source (Node.js 22.12+)</h3>
               <pre class="code-block"><code>git clone https://github.com/bspeng922/terpsi.git
 cd terpsi
 npm ci
@@ -245,9 +625,14 @@ npm run package:win  # Windows NSIS (macOS: npm run package:mac)</code></pre>
             </div>
 
             <div class="glass-card" style="padding: 22px;">
-              <h3 style="margin: 0 0 10px; font-size: 1.05rem;" data-i18n="download.creditsTitle"></h3>
-              <ul id="credits-list" style="margin: 0; padding-left: 18px; font-size: 0.86rem; color: var(--stage-muted); line-height: 1.85;"></ul>
-              <p style="margin: 12px 0 0; font-size: 0.82rem; color: var(--stage-muted);" data-i18n="download.creditsNote"></p>
+              <h3 style="margin: 0 0 10px; font-size: 1.05rem;" data-i18n="download.creditsTitle">Built-in 3D Model Credits (CC BY 4.0)</h3>
+              <ul id="credits-list" style="margin: 0; padding-left: 18px; font-size: 0.86rem; color: var(--stage-muted); line-height: 1.85;">
+                <li><strong>Lacrimosa</strong> (Lacrimosa animated - Neverness To everness) — <a class="credit-link" href="https://sketchfab.com/JunHungry" target="_blank" rel="noopener noreferrer">Jun Hungry</a> · <a class="credit-link" href="https://sketchfab.com/3d-models/lacrimosa-animated-neverness-to-everness-b7efadb938ee4d1687b3aae214aeafc6" target="_blank" rel="noopener noreferrer">Sketchfab</a> · <a class="credit-link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></li>
+                <li><strong>Shibahu</strong> (Shibahu) — <a class="credit-link" href="https://sketchfab.com/Kensyouen" target="_blank" rel="noopener noreferrer">腱鞘炎の人</a> · <a class="credit-link" href="https://sketchfab.com/3d-models/shibahu-2e9dffd948f747668609a5a477daad86" target="_blank" rel="noopener noreferrer">Sketchfab</a> · <a class="credit-link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></li>
+                <li><strong>Hitori Gotou</strong> (Hitori Gotou - Bocchi the rock!) — <a class="credit-link" href="https://sketchfab.com/ramram_3d" target="_blank" rel="noopener noreferrer">Ramram3d</a> · <a class="credit-link" href="https://sketchfab.com/3d-models/hitori-gotou-bocchi-the-rock-c5d77b9e7777479b8a85ab12a1456bf9" target="_blank" rel="noopener noreferrer">Sketchfab</a> · <a class="credit-link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></li>
+                <li><strong>Nanally</strong> (Nanally Coluccisre - Neverness To Everness) — <a class="credit-link" href="https://sketchfab.com/emerladbrader" target="_blank" rel="noopener noreferrer">Jun Hungry</a> · <a class="credit-link" href="https://sketchfab.com/3d-models/nanally-coluccisre-neverness-to-everness-c294214794904fd8866880c15886cf67" target="_blank" rel="noopener noreferrer">Sketchfab</a> · <a class="credit-link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></li>
+              </ul>
+              <p style="margin: 12px 0 0; font-size: 0.82rem; color: var(--stage-muted);" data-i18n="download.creditsNote">Non-commercial personal desktop companion. All built-in models preserve CC BY 4.0 attribution.</p>
             </div>
           </div>
         </div>
@@ -257,7 +642,7 @@ npm run package:win  # Windows NSIS (macOS: npm run package:mac)</code></pre>
     <footer class="footer">
       <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
         <div style="display: inline-flex; align-items: center; gap: 10px;">
-          <img src="./assets/icon.svg" alt="Terpsi" style="width: 22px; height: 22px; border-radius: 5px;" />
+          <img src="./assets/icon.svg" alt="Terpsi" width="22" height="22" style="width: 22px; height: 22px; border-radius: 5px;" />
           <span>Terpsi Desktop Companion</span>
         </div>
         <div>

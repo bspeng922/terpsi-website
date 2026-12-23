@@ -152,7 +152,7 @@
         return `
           <article class="avatar-card" style="--avatar-accent: ${escapeHtml(avatar.accent)}">
             <div class="avatar-portrait">
-              <img src="${escapeHtml(avatar.image)}" alt="${escapeHtml(info.name)}" loading="lazy" />
+              <img src="${escapeHtml(avatar.image)}" alt="${escapeHtml(info.name)} 3D avatar" width="${avatar.width}" height="${avatar.height}" loading="lazy" />
             </div>
             <div class="avatar-body">
               <div class="avatar-role">${escapeHtml(info.role)}</div>
@@ -385,6 +385,24 @@
     }
   }
 
+  function syncStructuredData() {
+    const ldEl = document.getElementById('structured-data');
+    if (!ldEl) return;
+    try {
+      const schema = JSON.parse(ldEl.textContent);
+      const appNode = Array.isArray(schema['@graph'])
+        ? schema['@graph'].find((node) => node['@type'] === 'SoftwareApplication')
+        : null;
+      if (!appNode) return;
+      appNode.softwareVersion = state.release.version.replace(/^v/, '');
+      const pkg = state.platform === 'mac' ? state.release.packages.mac : state.release.packages.win;
+      if (pkg && pkg.url) appNode.downloadUrl = pkg.url;
+      ldEl.textContent = JSON.stringify(schema);
+    } catch (_) {
+      // Ignore malformed JSON-LD
+    }
+  }
+
   function renderAll() {
     const copy = getCopy();
     applyStaticText(copy);
@@ -394,6 +412,7 @@
     renderInteractions(copy);
     renderMusic(copy);
     renderPersonaAndDownloads(copy);
+    syncStructuredData();
   }
 
   function bindEvents() {

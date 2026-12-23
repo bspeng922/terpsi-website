@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+  xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"
+>
+  <url>
+    <loc>https://terpsi.xyz/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://terpsi.xyz/assets/images/og-cover.png</image:loc>
+      <image:title>Terpsi 3D Desktop Companion</image:title>
+      <image:caption>Terpsi 3D desktop companion lineup featuring Lacrimosa, Shibahu, Hitori Gotou, and Nanally.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://terpsi.xyz/assets/images/avatars-lineup.png</image:loc>
+      <image:title>Terpsi built-in 3D avatars lineup</image:title>
+      <image:caption>Four built-in full-rig 3D avatars: Lacrimosa, Shibahu, Hitori Gotou, and Nanally.</image:caption>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://terpsi.xyz/assets/images/concert-stage.webp</video:thumbnail_loc>
+      <video:title>Terpsi Live Stage 3D Concert Preview</video:title>
+      <video:description>Lacrimosa dances and spins on the Terpsi fullscreen 3D stage as the spectrum ring pulses and spotlights sweep across the floor.</video:description>
+      <video:content_loc>https://terpsi.xyz/assets/videos/concert-stage.mp4</video:content_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+</urlset>
