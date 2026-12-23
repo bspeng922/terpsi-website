@@ -61,6 +61,7 @@
 /* Stat & Glass Cards */
 .stat-card,
 .glass-card {
+  min-width: 0;
   background: var(--stage-elevated);
   border: 1px solid var(--stage-line);
   border-radius: var(--radius-md);
@@ -103,9 +104,17 @@
   background: #0d121d;
 }
 
+.stage-screen [hidden] {
+  display: none;
+}
+
+.stage-screen video,
 .stage-screen img {
   width: 100%;
   height: 100%;
+}
+
+.stage-screen img {
   object-fit: cover;
   transition: transform 0.45s var(--ease-glass);
 }
@@ -121,6 +130,10 @@
   height: 58px;
   pointer-events: none;
   opacity: 0.9;
+}
+
+.stage-screen img:not([hidden]) + .stage-spectrum-canvas {
+  height: 4%;
 }
 
 .stage-toolbar {

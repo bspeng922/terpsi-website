@@ -13,11 +13,6 @@
   const I18N = window.TERPSI_I18N;
   const LOCALE_STORAGE_KEY = 'terpsi.website.locale';
 
-  const STAGE_IMAGES = {
-    concert: './assets/images/concert-stage.png',
-    lineup: './assets/images/avatars-lineup.png',
-  };
-
   const state = {
     locale: detectInitialLocale(),
     platform: detectPlatform(),
@@ -128,13 +123,10 @@
         .join('');
     }
 
-    const imgEl = document.getElementById('hero-stage-image');
-    if (imgEl) {
-      imgEl.src = STAGE_IMAGES[state.stageMode] || STAGE_IMAGES.concert;
-    }
-
     document.querySelectorAll('[data-stage-mode]').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.getAttribute('data-stage-mode') === state.stageMode);
+      const active = btn.getAttribute('data-stage-mode') === state.stageMode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
     });
 
     const clickBtn = document.getElementById('simulate-concert-btn');
@@ -463,7 +455,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     if (window.TerpsiStagePreview) {
       stageController = window.TerpsiStagePreview.init(
-        document.getElementById('hero-spectrum-canvas'),
+        document.getElementById('hero-stage'),
         document.getElementById('beat-meter'),
       );
     }

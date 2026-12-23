@@ -78,18 +78,28 @@
 
           <div>
             <div class="stage-showcase">
-              <div class="stage-screen">
+              <div id="hero-stage" class="stage-screen">
+                <video
+                  src="./assets/videos/concert-stage.mp4"
+                  poster="./assets/images/concert-stage.webp"
+                  width="768" height="480"
+                  aria-labelledby="concert-tab"
+                  aria-describedby="concert-description"
+                  muted loop playsinline controls preload="none"
+                ></video>
+                <span hidden id="concert-description" data-i18n="hero.stageDescription"></span>
                 <img
-                  id="hero-stage-image"
-                  src="./assets/images/concert-stage.png"
-                  alt="Terpsi 3D Stage"
+                  hidden
+                  src="./assets/images/avatars-lineup.png"
+                  width="1424" height="695"
+                  alt="Lacrimosa, Shibahu, Hitori Gotou and Nanally"
                 />
-                <canvas id="hero-spectrum-canvas" class="stage-spectrum-canvas"></canvas>
+                <canvas hidden class="stage-spectrum-canvas" aria-hidden="true"></canvas>
               </div>
 
               <div class="stage-toolbar">
                 <div class="pill-tabs">
-                  <button type="button" class="pill-tab is-active" data-stage-mode="concert" data-i18n="hero.stageModes.concert"></button>
+                  <button type="button" id="concert-tab" class="pill-tab is-active" data-stage-mode="concert" data-i18n="hero.stageModes.concert"></button>
                   <button type="button" class="pill-tab" data-stage-mode="lineup" data-i18n="hero.stageModes.lineup"></button>
                 </div>
                 <button type="button" id="simulate-concert-btn" class="click-stage-btn"></button>

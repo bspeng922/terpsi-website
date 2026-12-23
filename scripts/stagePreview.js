@@ -1,11 +1,10 @@
 /**
- * StagePreview — Renders the Hero beat-reactive spectrum canvas and the Music Stage
- * BPM pulse bars without external dependencies.
+ * StagePreview — Controls the live stage loop, lineup and Music Stage BPM bars.
  *
  * CALLING SPEC:
- *   window.TerpsiStagePreview.init(canvasEl, meterContainerEl) -> {
+ *   window.TerpsiStagePreview.init(stageEl, meterContainerEl) -> {
  *     setBpm(bpm: number, accentColor: string): void,
- *     setStageMode(mode: 'concert' | 'lineup' | 'handbook'): void,
+ *     setStageMode(mode: 'concert' | 'lineup'): void,
  *     triggerPulse(): void,
  *   }
  *   Side effects: Runs a requestAnimationFrame loop updating canvas & DOM bar heights.
@@ -13,14 +12,48 @@
 (function () {
   'use strict';
 
-  function init(canvasEl, meterContainerEl) {
-    const ctx = canvasEl ? canvasEl.getContext('2d') : null;
+  function init(stageEl, meterContainerEl) {
+    const video = stageEl.querySelector('video');
+    const lineup = stageEl.querySelector('img');
+    const canvasEl = stageEl.querySelector('canvas');
+    const ctx = canvasEl.getContext('2d');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const bars = [];
     const barCount = 28;
     let bpm = 118;
     let accent = '#f2cd82';
     let energyBoost = 0.25;
     let stageMode = 'concert';
+    let inView = false;
+    let resumeOnScroll = true;
+
+    function syncStage() {
+      const concert = stageMode === 'concert';
+      video.hidden = !concert;
+      lineup.hidden = concert;
+      canvasEl.hidden = concert || reducedMotion.matches;
+      if (!concert || !inView || reducedMotion.matches || navigator.connection?.saveData) {
+        video.pause();
+      } else {
+        // Native controls remain available if the browser blocks autoplay.
+        video.play().catch(() => {});
+      }
+    }
+
+    const visibility = new IntersectionObserver((entries) => {
+      const visible = entries[entries.length - 1].isIntersecting;
+      if (inView === visible) return;
+      inView = visible;
+      if (!inView) {
+        // Preserve a manual pause across a scroll out of view and back.
+        resumeOnScroll = video.hidden || !video.paused;
+        video.pause();
+      } else if (resumeOnScroll) {
+        syncStage();
+      }
+    });
+    visibility.observe(stageEl);
+    reducedMotion.addEventListener('change', syncStage);
 
     if (meterContainerEl) {
       meterContainerEl.innerHTML = '';
@@ -34,7 +67,6 @@
     }
 
     function resizeCanvas() {
-      if (!canvasEl) return;
       const rect = canvasEl.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const nextW = Math.max(240, Math.round(rect.width * dpr));
@@ -51,7 +83,9 @@
       const kick = Math.pow(Math.max(0, Math.sin(phase)), 4);
       energyBoost = Math.max(0, energyBoost - 0.015);
 
-      if (ctx && canvasEl) {
+      // The recording has its own spectrum. Only overlay the click feedback.
+      if (stageMode === 'concert' && !canvasEl.hidden && energyBoost === 0) canvasEl.hidden = true;
+      if (ctx && !canvasEl.hidden) {
         resizeCanvas();
         const w = canvasEl.width;
         const h = canvasEl.height;
@@ -97,10 +131,13 @@
         energyBoost = 0.7;
       },
       setStageMode(mode) {
+        if (mode === stageMode) return;
         stageMode = mode;
+        syncStage();
         energyBoost = 0.6;
       },
       triggerPulse() {
+        if (!reducedMotion.matches) canvasEl.hidden = false;
         energyBoost = 1;
       },
     };
