@@ -113,18 +113,18 @@
   ];
 
   const RELEASE = {
-    version: 'v0.1.2',
+    version: 'v0.1.3',
     latestApiUrl: 'https://api.github.com/repos/bspeng922/terpsi/releases/latest',
     releasesPageUrl: 'https://github.com/bspeng922/terpsi/releases/latest',
     packages: {
       win: {
-        filename: 'Terpsi-Setup-0.1.2-x64.exe',
-        url: 'https://github.com/bspeng922/terpsi/releases/download/v0.1.2/Terpsi-Setup-0.1.2-x64.exe',
-        sizeText: '165 MB',
+        filename: 'Terpsi-Setup-0.1.3-x64.exe',
+        url: 'https://github.com/bspeng922/terpsi/releases/download/v0.1.3/Terpsi-Setup-0.1.3-x64.exe',
+        sizeText: '166 MB',
       },
       mac: {
-        filename: 'Terpsi-0.1.2-mac-arm64.dmg',
-        url: 'https://github.com/bspeng922/terpsi/releases/download/v0.1.2/Terpsi-0.1.2-mac-arm64.dmg',
+        filename: 'Terpsi-0.1.3-mac-arm64.dmg',
+        url: 'https://github.com/bspeng922/terpsi/releases/download/v0.1.3/Terpsi-0.1.3-mac-arm64.dmg',
         sizeText: 'Apple Silicon',
       },
     },
